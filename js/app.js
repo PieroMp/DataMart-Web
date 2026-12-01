@@ -60,10 +60,10 @@
     bi: '<svg viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>'
   };
   const FLUJO = [
-    { id: "fuentes", t: "Fuentes", s: "1 CSV y 4 Excel", d: "Los datos de origen del Centro Quirúrgico.", l: ["partes_quirurgicos.csv: 25 125 líneas de consumo por cirugía", "catalogo_medicamentos.xlsx: 105 medicamentos con precio y criticidad", "registro_lotes.xlsx: 403 lotes con fecha de vencimiento", "catalogo_especialidades.xlsx: 8 especialidades quirúrgicas", "inventario_diario.xlsx: 38 430 movimientos diarios por lote"] },
+    { id: "fuentes", t: "Fuentes", s: "1 CSV y 4 Excel", d: "Los datos de origen del Centro Quirúrgico.", l: ["partes_quirurgicos.csv: 25 125 líneas de consumo por cirugía", "catalogo_medicamentos.xlsx: 105 medicamentos con precio y criticidad", "registro_lotes.xlsx: 403 lotes con fecha de vencimiento", "catalogo_especialidades.xlsx: 8 especialidades quirúrgicas", "inventario_diario.xlsx: 35 070 movimientos diarios por lote"] },
     { id: "staging", t: "Staging", s: "Base STG_HJCH", d: "Zona de aterrizaje: los archivos se copian tal como llegan, todo como texto, con el nombre del archivo de origen y la hora de carga.", l: ["5 tablas stg_ (una por archivo)", "Nada se descarta en la extracción", "Se vacía y se recarga en cada ejecución"] },
-    { id: "etl", t: "ETL en SSIS", s: "5 paquetes", d: "Visual Studio con SQL Server Integration Services. Un paquete maestro ejecuta los demás en orden y registra la auditoría.", l: ["PKG_01: carga de staging desde los 5 archivos", "PKG_02: dimensiones con MERGE", "PKG_03: validación DQ01–DQ12, Lookups y carga de hechos", "PKG_04: cálculo RFM de los 12 cierres de mes", "PKG_00: maestro y registro en etl_Auditoria"] },
-    { id: "dm", t: "Data Mart", s: "Modelo estrella", d: "Base DM_Medicamentos_HJCH en SQL Server con 3 tablas de hechos y 5 dimensiones conformadas.", l: ["24 950 consumos, 38 430 filas de inventario y 1 260 filas RFM", "Claves sustitutas y miembros “desconocido” (-1)", "Reejecutable: no duplica hechos"] },
+    { id: "etl", t: "ETL en SSIS", s: "5 paquetes", d: "Visual Studio con SQL Server Integration Services. Un paquete maestro ejecuta los demás en orden y registra la auditoría.", l: ["PKG_01: carga de staging desde los 5 archivos", "PKG_02: dimensiones con MERGE", "PKG_03: validación DQ01–DQ12, Lookups y carga de hechos", "PKG_04: cálculo RFM de los 11 cierres de mes (enero a noviembre)", "PKG_00: maestro y registro en etl_Auditoria"] },
+    { id: "dm", t: "Data Mart", s: "Modelo estrella", d: "Base DM_Medicamentos_HJCH en SQL Server con 3 tablas de hechos y 5 dimensiones conformadas.", l: ["24 950 consumos, 35 070 filas de inventario y 1 155 filas RFM", "Claves sustitutas y miembros “desconocido” (-1)", "Reejecutable: no duplica hechos"] },
     { id: "bi", t: "Power BI", s: "Tablero A4", d: "Power BI Desktop conectado en modo Importar, con 19 medidas DAX y 5 páginas, publicado en el servicio de Power BI.", l: ["Costo, consumo y costo por parte quirúrgico", "Stock valorizado, merma y días sin stock", "Segmento RFM de cada medicamento"] }
   ];
   let flujoSel = 0;
@@ -81,8 +81,8 @@
   /* ---------- Modelo estrella ---------- */
   const TABLAS = {
     hc: { n: "Hecho_Consumo_Medicamentos", tipo: "Tabla de hechos · transaccional", g: "Una línea de medicamento por parte quirúrgico", f: "24 950", x: 320, y: 120, h: 1, c: ["id_consumo", "id_tiempo", "id_medicamento", "id_lote", "id_especialidad", "id_evento_origen", "nro_linea", "cantidad_consumida", "costo_consumo", "id_lote_etl"], r: ["dt", "dm", "dl", "de"] },
-    hi: { n: "Hecho_Inventario_Diario", tipo: "Tabla de hechos · foto diaria", g: "Un lote de un medicamento por día", f: "38 430", x: 210, y: 300, h: 1, c: ["id_inventario", "id_tiempo", "id_medicamento", "id_lote", "entradas", "salidas", "mermas", "ajustes", "stock_final", "valor_stock", "id_lote_etl"], r: ["dt", "dm", "dl"] },
-    hr: { n: "Hecho_RFM_Medicamento", tipo: "Tabla de hechos · foto mensual", g: "Un medicamento por cierre de mes", f: "1 260", x: 430, y: 300, h: 1, c: ["id_rfm", "id_tiempo", "id_medicamento", "id_segmento_rfm", "recencia_dias", "frecuencia", "monto", "id_lote_etl"], r: ["dt", "dm", "ds"] },
+    hi: { n: "Hecho_Inventario_Diario", tipo: "Tabla de hechos · foto diaria", g: "Un lote de un medicamento por día", f: "35 070", x: 210, y: 300, h: 1, c: ["id_inventario", "id_tiempo", "id_medicamento", "id_lote", "entradas", "salidas", "mermas", "ajustes", "stock_final", "valor_stock", "id_lote_etl"], r: ["dt", "dm", "dl"] },
+    hr: { n: "Hecho_RFM_Medicamento", tipo: "Tabla de hechos · foto mensual", g: "Un medicamento por cierre de mes", f: "1 155", x: 430, y: 300, h: 1, c: ["id_rfm", "id_tiempo", "id_medicamento", "id_segmento_rfm", "recencia_dias", "frecuencia", "monto", "id_lote_etl"], r: ["dt", "dm", "ds"] },
     dt: { n: "Dim_Tiempo", tipo: "Dimensión conformada", g: "Un día calendario (2024–2027)", f: "1 461", x: 90, y: 60, c: ["id_tiempo", "fecha_completa", "dia", "mes", "nombre_mes", "trimestre", "semestre", "anio", "dia_semana"] },
     dm: { n: "Dim_Medicamento", tipo: "Dimensión conformada", g: "Un medicamento del catálogo", f: "105", x: 550, y: 60, c: ["id_medicamento", "codigo_origen", "nombre_medicamento", "categoria", "unidad_medida", "criticidad", "stock_minimo", "precio_unitario"] },
     dl: { n: "Dim_Lote", tipo: "Dimensión", g: "Un lote de un medicamento (incluye “Sin lote”)", f: "404", x: 80, y: 200, c: ["id_lote", "codigo_lote", "codigo_medicamento", "fecha_vencimiento", "estado_lote", "laboratorio"] },
@@ -108,6 +108,7 @@
         <text class="sub" x="${t.x}" y="${t.y + 14}" text-anchor="middle">${t.f} filas</text></g>`);
     }
     svg.innerHTML = lineas.join("") + nodos.join("");
+    $("#tablasChips").innerHTML = Object.entries(TABLAS).map(([id, x]) => `<button class="${x.h ? "hecho-chip" : ""}" data-id="${id}" aria-pressed="${id === tablaSel}">${x.n.replace("_Medicamentos", "").replace("Hecho_RFM_Medicamento", "Hecho_RFM")}</button>`).join("");
     const t = TABLAS[tablaSel];
     $("#modeloPanel").innerHTML = `
       <span class="modelo__tipo">${t.tipo}</span>
@@ -116,8 +117,9 @@
       <div class="modelo__filas">${t.f} <small style="font-size:15px;font-weight:600;color:var(--suave)">filas cargadas</small></div>
       <ul class="columnas">${t.c.map((c, i) => `<li class="${i === 0 ? "pk" : ""}">${c}</li>`).join("")}</ul>`;
   };
-  const elegirTabla = (e) => { const g = e.target.closest(".nodo"); if (g) { tablaSel = g.dataset.id; pintarEstrella(); svg.querySelector(`[data-id="${tablaSel}"]`).focus(); } };
+  const elegirTabla = (e) => { const g = e.target.closest(".nodo"); if (g) { tablaSel = g.dataset.id; pintarEstrella(); const n = svg.querySelector(`[data-id="${tablaSel}"]`); if (n) n.focus(); } };
   svg.addEventListener("click", elegirTabla);
+  $("#tablasChips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { tablaSel = b.dataset.id; pintarEstrella(); } });
   svg.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); elegirTabla(e); } });
   pintarEstrella();
 
@@ -126,25 +128,25 @@
   const CASOS = {
     ok: [
       ["Extracción", "PKG_01_Carga_Staging · origen de archivo plano", "El archivo CSV llega desde el registro de partes quirúrgicos. Cada línea es un medicamento usado en una cirugía.",
-        "<pre>G1,PQ-2024-000001,1,2024-01-01,1,2024-Q1,CC-OP01,\nMED-0080,L24-080-01,Alta,2,1,1,8.18,8.18</pre>"],
+        "<pre>G1,PQ-2026-000001,1,2026-01-01,1,2026-Q1,CC-OP01,\nMED-0080,L26-080-01,Alta,2,0,2,8.18,16.36</pre>"],
       ["Staging", "PKG_01_Carga_Staging · tabla stg_Consumos", "La línea se guarda tal cual, toda como texto, con el archivo de origen y la hora de carga. Si un valor viene mal escrito, no se pierde.",
-        dl([["numero_parte", "PQ-2024-000001"], ["nro_linea", "1"], ["fecha", "2024-01-01 (texto)"], ["codigo_medicamento", "MED-0080"], ["cantidad_consumida", "1 (texto)"], ["archivo_origen", "partes_quirurgicos.csv", "dato"]])],
+        dl([["numero_parte", "PQ-2026-000001"], ["nro_linea", "1"], ["fecha", "2026-01-01 (texto)"], ["codigo_medicamento", "MED-0080"], ["cantidad_consumida", "2 (texto)"], ["archivo_origen", "partes_quirurgicos.csv", "dato"]])],
       ["Validación", "PKG_03_Carga_Hechos · usp_Preparar_Consumos", "El registro pasa por las reglas de calidad. Las cumple todas y queda listo para cargarse.",
-        dl([["DQ08 duplicado", "Primera vez que aparece", "ok"], ["DQ01 fecha", "2024-01-01 es válida", "ok"], ["DQ02 medicamento", "MED-0080 existe en el catálogo", "ok"], ["DQ03 cantidad", "1 es mayor o igual a 0", "ok"], ["DQ09 especialidad", "CC-OP01 existe", "ok"], ["DQ05 lote", "L24-080-01 pertenece a MED-0080", "ok"]])],
+        dl([["DQ08 duplicado", "Primera vez que aparece", "ok"], ["DQ01 fecha", "2026-01-01 es válida", "ok"], ["DQ02 medicamento", "MED-0080 existe en el catálogo", "ok"], ["DQ03 cantidad", "2 es mayor o igual a 0", "ok"], ["DQ09 especialidad", "CC-OP01 existe", "ok"], ["DQ05 lote", "L26-080-01 pertenece a MED-0080", "ok"]])],
       ["Transformación", "PKG_03_Carga_Hechos · flujo de datos con Lookups", "Cuatro búsquedas cambian los códigos del archivo por las claves del Data Mart y una columna derivada calcula el costo con el precio del catálogo.",
-        dl([["2024-01-01", "id_tiempo = 20240101", "dato"], ["MED-0080", "Ácido tranexámico 1 g/10 mL", "dato"], ["L24-080-01", "id_lote del lote encontrado", "dato"], ["CC-OP01", "Cirugía General", "dato"], ["costo_consumo", "1 × S/ 8.18 = S/ 8.18", "dato"]])],
+        dl([["2026-01-01", "id_tiempo = 20260101", "dato"], ["MED-0080", "Ácido tranexámico 1 g/10 mL", "dato"], ["L26-080-01", "id_lote del lote encontrado", "dato"], ["CC-OP01", "Cirugía General", "dato"], ["costo_consumo", "2 × S/ 8.18 = S/ 16.36", "dato"]])],
       ["Carga", "PKG_03_Carga_Hechos · destino OLE DB", "El registro entra a Hecho_Consumo_Medicamentos. El número de parte se guarda para poder rastrear la cirugía de origen.",
-        dl([["id_evento_origen", "PQ-2024-000001"], ["nro_linea", "1"], ["cantidad_consumida", "1"], ["costo_consumo", "8.18"], ["Resultado", "Cargado", "ok"]])],
+        dl([["id_evento_origen", "PQ-2026-000001"], ["nro_linea", "1"], ["cantidad_consumida", "2"], ["costo_consumo", "16.36"], ["Resultado", "Cargado", "ok"]])],
       ["RFM y tablero", "PKG_04_Calculo_RFM · Power BI", "Al cierre de mes este consumo suma a la frecuencia y al monto del medicamento, y aparece en el tablero de Power BI.",
-        dl([["Frecuencia", "+1 cirugía para Ácido tranexámico"], ["Monto", "+ S/ 8.18"], ["Tablero", "Costo de Cirugía General"]])]
+        dl([["Frecuencia", "+1 cirugía para Ácido tranexámico"], ["Monto", "+ S/ 16.36"], ["Tablero", "Costo de Cirugía General"]])]
     ],
     bad: [
       ["Extracción", "PKG_01_Carga_Staging · origen de archivo plano", "Este registro tiene la anomalía A6: se devolvieron más unidades de las que se despacharon, y el consumo sale negativo.",
-        "<pre>G1,PQ-2024-000027,4,2024-01-02,1,2024-Q1,CC-OP02,\nMED-0046,L24-046-01,Baja,1,3,-2,32.89,-65.78</pre>"],
+        "<pre>G1,PQ-2026-000027,4,2026-01-02,1,2026-Q1,CC-OP03,\nMED-0083,L26-083-01,Alta,1,3,-2,1.15,-2.3</pre>"],
       ["Staging", "PKG_01_Carga_Staging · tabla stg_Consumos", "También entra a la staging: la extracción no filtra, solo copia.",
-        dl([["numero_parte", "PQ-2024-000027"], ["cantidad_despachada", "1"], ["cantidad_devuelta", "3"], ["cantidad_consumida", "-2", "mal"], ["archivo_origen", "partes_quirurgicos.csv"]])],
+        dl([["numero_parte", "PQ-2026-000027"], ["cantidad_despachada", "1"], ["cantidad_devuelta", "3"], ["cantidad_consumida", "-2", "mal"], ["archivo_origen", "partes_quirurgicos.csv"]])],
       ["Validación", "PKG_03_Carga_Hechos · usp_Preparar_Consumos", "La regla DQ03 lo detiene: el consumo no puede ser negativo. No se carga al Data Mart, pero tampoco se borra.",
-        dl([["DQ08 duplicado", "Primera vez que aparece", "ok"], ["DQ01 fecha", "2024-01-02 es válida", "ok"], ["DQ02 medicamento", "MED-0046 existe", "ok"], ["DQ03 cantidad", "-2 es menor que 0", "mal"]])],
+        dl([["DQ08 duplicado", "Primera vez que aparece", "ok"], ["DQ01 fecha", "2026-01-02 es válida", "ok"], ["DQ02 medicamento", "MED-0083 existe", "ok"], ["DQ03 cantidad", "-2 es menor que 0", "mal"]])],
       ["Rechazo", "PKG_03_Carga_Hechos · tabla etl_Rechazados", "Queda registrado con su motivo para que Farmacia lo corrija en el origen. Es uno de los 50 casos A6 detectados.",
         dl([["tabla_origen", "stg_Consumos"], ["regla_incumplida", "DQ03", "mal"], ["descripcion", "Consumo negativo: devuelto mayor que despachado (A6)"], ["estado", "Pendiente"]])],
       ["Auditoría", "PKG_00_Maestro_ETL · tabla etl_Auditoria", "La ejecución cuenta este registro como rechazado. Por eso el cuadre cierra sin diferencias.",
@@ -179,8 +181,8 @@
     const o = document.createElement("option"); o.value = i; o.textContent = n; sel.appendChild(o);
   });
   const pR = (d) => d === null ? 1 : d <= 7 ? 5 : d <= 30 ? 4 : d <= 90 ? 3 : d <= 180 ? 2 : 1;
-  const pF = (f) => f <= 0 ? 1 : f >= 447 ? 5 : f >= 218 ? 4 : f >= 90 ? 3 : f >= 31 ? 2 : 1;
-  const pM = (m, f) => f <= 0 ? 1 : m >= 10105.56 ? 5 : m >= 3177.72 ? 4 : m >= 1360.01 ? 3 : m >= 289 ? 2 : 1;
+  const pF = (f) => f <= 0 ? 1 : f >= 417 ? 5 : f >= 211 ? 4 : f >= 80 ? 3 : f >= 28 ? 2 : 1;
+  const pM = (m, f) => f <= 0 ? 1 : m >= 10200.63 ? 5 : m >= 2926.38 ? 4 : m >= 1198.53 ? 3 : m >= 221.52 ? 2 : 1;
   const REGLAS = [
     ["Riesgo de Obsolescencia", "R = 1", (r) => r === 1, "No reponer sin validación de Farmacia y evaluar su redistribución antes de que venza.", "var(--s4)"],
     ["En Descenso", "R = 2", (r) => r === 2, "Reducir la cantidad de reposición y vigilar si el consumo se recupera.", "var(--s6)"],
@@ -208,7 +210,7 @@
   sel.addEventListener("change", () => {
     if (sel.value === "") { real = null; calcular(); return; }
     real = RFM_MEDICAMENTOS[+sel.value];
-    inR.value = real[1] === null ? 365 : real[1]; inF.value = real[2]; inM.value = Math.min(80000, Math.round(real[3]));
+    inR.value = real[1] === null ? 365 : real[1]; inF.value = real[2]; inM.value = Math.min(83000, Math.round(real[3]));
     calcular();
   });
   calcular();
@@ -216,8 +218,8 @@
   /* ---------- Tabla de anomalías ---------- */
   const ANOMALIAS = [
     ["A1. Registros duplicados", "DQ08", "125", "rechazo", "Rechazado: se carga solo la primera ocurrencia."],
-    ["A2. Especialidad vacía", "DQ09", "97", "corregido", "Corregido: se asigna “No especificada”."],
-    ["A3. Precio con error decimal (×10)", "A3", "62", "obs", "Observación: el costo usa el precio del catálogo."],
+    ["A2. Especialidad vacía", "DQ09", "109", "corregido", "Corregido: se asigna “No especificada”."],
+    ["A3. Precio con error decimal (×10)", "A3", "71", "obs", "Observación: el costo usa el precio del catálogo."],
     ["A4. Criticidad distinta al catálogo", "A4", "100", "obs", "Observación: se usa la criticidad del catálogo."],
     ["A5. Costo subvaluado en un trimestre", "A5", "1 trimestre", "obs", "Observación: el hecho usa cantidad × precio del catálogo."],
     ["A6. Devuelto mayor que despachado", "DQ03", "50", "rechazo", "Rechazado: consumo negativo."]
@@ -227,12 +229,28 @@
 
   /* ---------- Power BI ---------- */
   const marco = $("#pbiFrame");
-  $("#pbiAbrir").href = POWERBI_URL;
+  let pbiSel = 0;
+  const urlPagina = (p) => POWERBI_URL + "&pageName=" + p.id;
+  const pintarPbi = (cargar) => {
+    $("#pbiTabs").innerHTML = PAGINAS_PBI.map((p, i) => `<button role="tab" aria-selected="${i === pbiSel}" data-i="${i}">${esc(p.nombre)}</button>`).join("");
+    const p = PAGINAS_PBI[pbiSel];
+    $("#pbiDesc").textContent = p.nombre + ": " + p.desc + ".";
+    $("#pbiAbrir").href = urlPagina(p);
+    if (cargar) { marco.src = urlPagina(p); }
+  };
+  $("#pbiTabs").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b || +b.dataset.i === pbiSel) return;
+    pbiSel = +b.dataset.i; pintarPbi(true);
+  });
   marco.addEventListener("load", () => { const c = document.querySelector(".pbi__cargando"); if (c) c.remove(); });
-  marco.src = POWERBI_URL;
+  pintarPbi(true);
+
+  /* ---------- Botón volver arriba ---------- */
+  const arriba = $("#arriba");
+  addEventListener("scroll", () => arriba.classList.toggle("ver", scrollY > 700), { passive: true });
 
   /* ---------- Aparición al hacer scroll ---------- */
-  const piezas = document.querySelectorAll(".seccion__cabeza, .tarjeta, .hallazgo, .flujo, .modelo, .escenario, .calculadora, .cuadre, .tabla-envoltura, .pbi");
+  const piezas = document.querySelectorAll(".seccion__cabeza, .foto, .banner__contenido, .tarjeta, .area, .hallazgo, .flujo, .modelo, .escenario, .calculadora, .cuadre, .tabla-envoltura, .pbi");
   if (!reducido) {
     const obs = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("visible"); obs.unobserve(en.target); } }), { threshold: 0.12 });
     piezas.forEach((p) => { p.classList.add("revelar"); obs.observe(p); });

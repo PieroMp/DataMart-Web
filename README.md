@@ -1,6 +1,6 @@
 # Data Mart de Medicamentos · Centro Quirúrgico HJCH
 
-Página web del proyecto del curso Inteligencia de Negocios (UTP, Grupo 1).
+Página web del proyecto DataMart Centro Quirúrgico (UTP, Grupo 1).
 Sitio estático: HTML, CSS y JavaScript, sin dependencias.
 
 ## Estructura

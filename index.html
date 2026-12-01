@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DataMart Centro Quirúrgico · Hospital III José Cayetano Heredia</title>
-  <meta name="description" content="Data Mart para la segmentación RFM y el análisis de rotación de medicamentos del Centro Quirúrgico del Hospital III José Cayetano Heredia (Piura). Proyecto de Inteligencia de Negocios, UTP.">
+  <meta name="description" content="Data Mart para la segmentación RFM y el análisis de rotación de medicamentos del Centro Quirúrgico del Hospital III José Cayetano Heredia, Piura.">
+  <meta name="theme-color" content="#1E9FDC">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,8 +17,8 @@
 <!-- ============ BARRA SUPERIOR ============ -->
 <div class="barra-sup">
   <div class="contenedor barra-sup__fila">
-    <span>Proyecto académico · Inteligencia de Negocios · Universidad Tecnológica del Perú</span>
-    <span class="barra-sup__der">Centro Quirúrgico · Farmacia · Datos 2024</span>
+    <span class="barra-sup__izq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>Hospital III José Cayetano Heredia · Piura</span>
+    <span class="barra-sup__der">Centro Quirúrgico · Farmacia · Datos 2026</span>
   </div>
 </div>
 
@@ -52,9 +53,10 @@
 
 <!-- ============ PORTADA ============ -->
 <section class="portada" id="inicio">
+  <svg class="portada__ecg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 H380 l18 -34 l22 70 l20 -92 l18 56 H640 l14 -20 l14 20 H1200"/></svg>
   <div class="contenedor portada__grid">
     <div class="portada__texto">
-      <p class="etiqueta">Inteligencia de Negocios · UTP · Grupo 1</p>
+      <p class="etiqueta">Centro Quirúrgico · Farmacia</p>
       <h1>Datos para que no falte el medicamento en el quirófano</h1>
       <p class="portada__lead">Construimos un Data Mart que integra el consumo, el inventario y los lotes de los 105 medicamentos del Centro Quirúrgico del Hospital III José Cayetano Heredia, Piura, y los clasifica con el modelo RFM para orientar las compras.</p>
       <div class="portada__acciones">
@@ -68,44 +70,50 @@
 
     <div class="portada__visual" aria-label="Resumen del anaquel de medicamentos por segmento RFM">
       <div class="monitor">
-        <div class="monitor__barra"><i></i><i></i><i></i><span>Anaquel RFM · cierre 2024</span></div>
+        <div class="monitor__barra"><i></i><i></i><i></i><span>Anaquel RFM · cierre nov. 2026</span></div>
         <div class="anaquel" id="anaquel"></div>
-        <p class="monitor__pie">Cada caja es un medicamento según su segmento RFM al 31/12/2024.</p>
+        <p class="monitor__pie">Cada caja es un medicamento según su segmento RFM al 30/11/2026.</p>
       </div>
-      <div class="flotante flotante--a"><b>24 950</b><span>consumos cargados</span></div>
-      <div class="flotante flotante--b"><b>0</b><span>diferencias en el cuadre</span></div>
     </div>
   </div>
 </section>
 
 <section class="portada-pie" aria-label="Accesos e indicadores">
   <div class="contenedor">
+    <h2 class="sub-titulo">Accesos rápidos</h2>
     <nav class="accesos" aria-label="Accesos rápidos">
       <a href="#tablero"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg><b>Tablero Power BI</b><span>Indicadores en vivo</span></a>
-      <a href="#rfm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4zM7 6v3h10V6zM7 12h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zM7 16h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z"/></svg><b>Calculadora RFM</b><span>Segmenta un medicamento</span></a>
+      <a href="#rfm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4zM7 6v3h10V6zM7 12h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zM7 16h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z"/></svg><b>Calculadora RFM</b><span>Segmenta medicamentos</span></a>
       <a href="#etl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12l-3-3 1.5-1.5L19 8l-5.5 5.5L12 12l3-3H3zM21 17H9l3 3-1.5 1.5L5 16l5.5-5.5L12 12l-3 3h12z"/></svg><b>Recorrido ETL</b><span>Del archivo al Data Mart</span></a>
       <a href="#modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><circle cx="4" cy="4" r="2.5"/><circle cx="20" cy="4" r="2.5"/><circle cx="4" cy="20" r="2.5"/><circle cx="20" cy="20" r="2.5"/></svg><b>Modelo estrella</b><span>Hechos y dimensiones</span></a>
     </nav>
-    <ul class="indicadores" aria-label="Indicadores 2024">
-      <li><span class="indicadores__valor" data-contar="659147" data-prefijo="S/ ">S/ 659 147</span><span>Costo del consumo 2024</span></li>
+    <h2 class="sub-titulo">Indicadores 2026 · enero a noviembre</h2>
+    <ul class="indicadores" aria-label="Indicadores 2026">
+      <li><span class="indicadores__valor" data-contar="664990" data-prefijo="S/ ">S/ 664 990</span><span>Costo del consumo 2026</span></li>
       <li><span class="indicadores__valor" data-contar="5375">5 375</span><span>Partes quirúrgicos</span></li>
-      <li><span class="indicadores__valor">S/ 122.63</span><span>Costo promedio por parte</span></li>
-      <li><span class="indicadores__valor" data-contar="60141" data-prefijo="S/ ">S/ 60 141</span><span>Stock valorizado al cierre</span></li>
-      <li><span class="indicadores__valor" data-contar="9561" data-prefijo="S/ ">S/ 9 561</span><span>Merma por vencimiento</span></li>
-      <li class="indicadores--alerta"><span class="indicadores__valor" data-contar="676">676</span><span>Días-medicamento sin stock</span></li>
+      <li><span class="indicadores__valor">S/ 123.72</span><span>Costo promedio por parte</span></li>
+      <li><span class="indicadores__valor" data-contar="70715" data-prefijo="S/ ">S/ 70 715</span><span>Stock valorizado al cierre</span></li>
+      <li><span class="indicadores__valor" data-contar="13220" data-prefijo="S/ ">S/ 13 220</span><span>Merma por vencimiento</span></li>
+      <li class="indicadores--alerta"><span class="indicadores__valor" data-contar="855">855</span><span>Días-medicamento sin stock</span></li>
     </ul>
-    <p class="nota">Cifras calculadas sobre datos sintéticos de enero a diciembre de 2024, generados para validar la solución. No corresponden a pacientes ni a registros reales del hospital.</p>
+    <p class="nota">Datos sintéticos del 1 de enero al 30 de noviembre de 2026, generados para validar la solución; no son registros reales del hospital.</p>
   </div>
 </section>
 
 <!-- ============ PROBLEMA ============ -->
 <section class="seccion" id="problema">
   <div class="contenedor">
-    <header class="seccion__cabeza">
-      <p class="etiqueta">01 · La problemática</p>
-      <h2>Se compra lo que no rota y falta lo que sí se usa</h2>
-      <p>La Farmacia del Centro Quirúrgico decide sus reposiciones sin información integrada sobre el consumo real de cada medicamento.</p>
-    </header>
+    <div class="cabeza-foto">
+      <header class="seccion__cabeza">
+        <p class="etiqueta">01 · La problemática</p>
+        <h2>Se compra lo que no rota y falta lo que sí se usa</h2>
+        <p>La Farmacia del Centro Quirúrgico decide sus reposiciones sin información integrada sobre el consumo real de cada medicamento.</p>
+      </header>
+      <figure class="foto">
+        <img src="https://images.unsplash.com/photo-1642055514517-7b52288890ec?w=800&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1642055514517-7b52288890ec?w=480&q=70&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1642055514517-7b52288890ec?w=800&q=70&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1642055514517-7b52288890ec?w=1200&q=70&auto=format&fit=crop 1200w" sizes="(max-width:960px) 92vw, 520px" alt="Estantes de farmacia con cajas de medicamentos" loading="lazy" width="800" height="600" style="object-position:center">
+        <figcaption>Almacén de medicamentos</figcaption>
+      </figure>
+    </div>
     <div class="tarjetas3">
       <article class="tarjeta">
         <svg class="tarjeta__icono" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="14" height="14" rx="3"/><rect x="28" y="8" width="14" height="14" rx="3"/><rect x="17" y="28" width="14" height="14" rx="3"/></svg>
@@ -124,6 +132,55 @@
       </article>
     </div>
     <blockquote class="pregunta">¿Qué medicamentos priorizar, cuáles no reponer y dónde se pierde dinero, según el consumo real?</blockquote>
+  </div>
+</section>
+
+<!-- ============ ÁREAS ============ -->
+<section class="seccion seccion--areas" id="areas" aria-labelledby="areasTitulo">
+  <div class="contenedor">
+    <div class="cabeza-foto cabeza-foto--inv">
+      <header class="seccion__cabeza">
+        <p class="etiqueta">Para quién trabaja</p>
+        <h2 id="areasTitulo">Una sola fuente de información para cuatro áreas</h2>
+        <p>El Data Mart reúne en un solo lugar lo que hoy está repartido entre partes quirúrgicos, hojas de inventario y registros de lotes.</p>
+      </header>
+      <figure class="foto">
+        <img src="https://images.unsplash.com/photo-1580281657529-557a6abb6387?w=800&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1580281657529-557a6abb6387?w=480&q=70&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1580281657529-557a6abb6387?w=800&q=70&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1580281657529-557a6abb6387?w=1200&q=70&auto=format&fit=crop 1200w" sizes="(max-width:960px) 92vw, 520px" alt="Químico farmacéutico revisando un medicamento del inventario" loading="lazy" width="800" height="600" style="object-position:30% center">
+        <figcaption>Farmacia hospitalaria</figcaption>
+      </figure>
+    </div>
+    <div class="areas">
+      <article class="area">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="4" width="22" height="8" rx="2"/><path d="M11 14h26v28a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3z"/><path d="M21 24h6v5h5v6h-5v5h-6v-5h-5v-6h5z" fill="#fff"/></svg>
+        <h3>Farmacia</h3><p>Sabe qué reponer, cuánto y cuándo, según el segmento RFM de cada medicamento.</p>
+      </article>
+      <article class="area">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="12" rx="16" ry="6"/><path d="M24 18v6"/><rect x="8" y="30" width="32" height="6" rx="2"/><path d="M12 36v8M36 36v8" stroke="currentColor" stroke-width="3"/><path d="M14 22h20l-4 8H18z"/></svg>
+        <h3>Centro Quirúrgico</h3><p>Ve el costo de medicamentos por especialidad y por parte quirúrgico.</p>
+      </article>
+      <article class="area">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 18L24 6l20 12v24a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><rect x="13" y="26" width="9" height="9" rx="1" fill="#fff"/><rect x="26" y="26" width="9" height="9" rx="1" fill="#fff"/></svg>
+        <h3>Almacén y logística</h3><p>Controla el stock valorizado, los lotes por vencer y los días sin stock.</p>
+      </article>
+      <article class="area">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="6"/><path d="M14 32l7-8 6 5 8-11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Jefatura</h3><p>Toma decisiones de compra con indicadores verificables y trazables.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BANNER ============ -->
+<section class="banner" aria-label="El quirófano">
+  <img class="banner__img" src="https://images.unsplash.com/photo-1770836037220-8848299e6b42?w=1600&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1770836037220-8848299e6b42?w=800&q=70&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1770836037220-8848299e6b42?w=1600&q=70&auto=format&fit=crop 1600w" sizes="100vw" alt="" loading="lazy">
+  <div class="contenedor banner__contenido">
+    <p class="etiqueta etiqueta--clara">En el quirófano</p>
+    <p class="banner__frase">Cuando falta un medicamento, la cirugía espera. Cuando sobra, se vence en el almacén.</p>
+    <ul class="banner__datos">
+      <li><b>5 375</b><span>partes quirúrgicos</span></li>
+      <li><b>105</b><span>medicamentos</span></li>
+      <li><b>8</b><span>especialidades</span></li>
+    </ul>
   </div>
 </section>
 
@@ -151,6 +208,7 @@
     <div class="modelo">
       <div class="modelo__diagrama">
         <svg id="estrella" viewBox="0 0 640 440" role="img" aria-label="Diagrama del modelo estrella"></svg>
+        <div class="tablas-chips" id="tablasChips" role="group" aria-label="Tablas del modelo"></div>
       </div>
       <aside class="modelo__panel" id="modeloPanel" aria-live="polite"></aside>
     </div>
@@ -191,7 +249,7 @@
     <header class="seccion__cabeza">
       <p class="etiqueta">05 · Segmentación RFM</p>
       <h2>Prueba la calculadora: ¿en qué segmento cae un medicamento?</h2>
-      <p>Elige uno de los 105 medicamentos para cargar sus valores reales al cierre de 2024, o mueve los indicadores. Se aplican las mismas reglas del procedimiento usp_Calcular_RFM.</p>
+      <p>Elige uno de los 105 medicamentos para cargar sus valores reales al 30 de noviembre de 2026, o mueve los indicadores. Se aplican las mismas reglas del procedimiento usp_Calcular_RFM.</p>
     </header>
     <div class="calculadora">
       <div class="calculadora__controles">
@@ -204,13 +262,13 @@
         </div>
         <div class="deslizador">
           <label for="inF">Frecuencia <small>cirugías en 12 meses</small></label><output id="outF"></output>
-          <input type="range" id="inF" min="0" max="1320" value="500">
+          <input type="range" id="inF" min="0" max="1300" value="500">
         </div>
         <div class="deslizador">
           <label for="inM">Monto <small>costo consumido en 12 meses</small></label><output id="outM"></output>
-          <input type="range" id="inM" min="0" max="80000" value="12000">
+          <input type="range" id="inM" min="0" max="83000" value="12000">
         </div>
-        <p class="nota">Recencia: 0–7 días = 5; 8–30 = 4; 31–90 = 3; 91–180 = 2; más de 180 o sin consumo = 1. Frecuencia y monto: quintiles de los 94 medicamentos con consumo al 31/12/2024.</p>
+        <p class="nota">Recencia: 0–7 días = 5; 8–30 = 4; 31–90 = 3; 91–180 = 2; más de 180 o sin consumo = 1. Frecuencia y monto: quintiles de los 95 medicamentos con consumo al 30/11/2026.</p>
       </div>
       <div class="calculadora__resultado">
         <div class="puntajes">
@@ -257,8 +315,9 @@
     <header class="seccion__cabeza">
       <p class="etiqueta">07 · Tablero en Power BI</p>
       <h2>El informe publicado, en vivo</h2>
-      <p>Cambia de página con las pestañas inferiores y haz clic en cualquier barra para filtrar los demás gráficos.</p>
+      <p>Elige una página y haz clic en cualquier barra del tablero para filtrar los demás gráficos.</p>
     </header>
+    <div class="pbi-tabs" id="pbiTabs" role="tablist" aria-label="Páginas del informe"></div>
     <div class="pbi">
       <div class="pbi__barra">
         <span class="pbi__punto"></span> Dashboard_HJCH · Power BI
@@ -269,41 +328,42 @@
         <iframe id="pbiFrame" title="Tablero Dashboard_HJCH en Power BI" loading="lazy" allowfullscreen></iframe>
       </div>
     </div>
-    <ul class="paginas-pbi">
-      <li><b>Dashboard A4</b><span>Todo el resumen en una hoja</span></li>
-      <li><b>Resumen ejecutivo</b><span>Costo mensual y por especialidad</span></li>
-      <li><b>Consumo y costos</b><span>Medicamentos, categorías y criticidad</span></li>
-      <li><b>Inventario</b><span>Stock, merma y quiebres</span></li>
-      <li><b>Segmentación RFM</b><span>Segmento de cada medicamento</span></li>
-    </ul>
+    <p class="nota" id="pbiDesc"></p>
   </div>
 </section>
 
 <!-- ============ HALLAZGOS ============ -->
 <section class="seccion" id="hallazgos">
   <div class="contenedor">
-    <header class="seccion__cabeza">
-      <p class="etiqueta">08 · Hallazgos y recomendaciones</p>
-      <h2>Qué hacer con estos resultados</h2>
-    </header>
+    <div class="cabeza-foto">
+      <header class="seccion__cabeza">
+        <p class="etiqueta">08 · Hallazgos y recomendaciones</p>
+        <h2>Qué hacer con estos resultados</h2>
+        <p>Cuatro decisiones de compra que se desprenden del tablero y de la segmentación RFM al 30 de noviembre de 2026.</p>
+      </header>
+      <figure class="foto">
+        <img src="https://images.unsplash.com/photo-1759813641406-980519f58b1c?w=800&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1759813641406-980519f58b1c?w=480&q=70&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1759813641406-980519f58b1c?w=800&q=70&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1759813641406-980519f58b1c?w=1200&q=70&auto=format&fit=crop 1200w" sizes="(max-width:960px) 92vw, 520px" alt="Equipo quirúrgico realizando una operación" loading="lazy" width="800" height="600" style="object-position:center">
+        <figcaption>Centro Quirúrgico</figcaption>
+      </figure>
+    </div>
     <div class="hallazgos">
       <article class="hallazgo">
-        <b class="hallazgo__num">25</b>
+        <b class="hallazgo__num">27</b>
         <h3>Medicamentos Crítico-Alta Rotación</h3>
         <p>Sostienen la actividad quirúrgica. Recomendación: priorizar su stock de seguridad y revisar su saldo a diario.</p>
       </article>
       <article class="hallazgo">
-        <b class="hallazgo__num">19</b>
+        <b class="hallazgo__num">12</b>
         <h3>En Descenso o en Riesgo de Obsolescencia</h3>
         <p>Casi no se mueven. Recomendación: no reponerlos sin validación de Farmacia y evaluar su redistribución antes de que venzan.</p>
       </article>
       <article class="hallazgo">
-        <b class="hallazgo__num">57%</b>
+        <b class="hallazgo__num">36%</b>
         <h3>De la merma en tres medicamentos</h3>
-        <p>Rocuronio, Moxifloxacino oftálmico y Dantroleno. Recomendación: vigilar sus lotes próximos a vencer y despachar primero el que vence antes.</p>
+        <p>Sugammadex, Moxifloxacino oftálmico e Hialuronato de sodio. Recomendación: vigilar sus lotes próximos a vencer y despachar primero el que vence antes.</p>
       </article>
       <article class="hallazgo">
-        <b class="hallazgo__num">6</b>
+        <b class="hallazgo__num">4</b>
         <h3>De Alto Valor y Consumo Esporádico</h3>
         <p>Inmovilizan dinero. Recomendación: comprarlos según la programación quirúrgica y no por stock fijo.</p>
       </article>
@@ -314,14 +374,32 @@
 
 </main>
 
-<!-- ============ EQUIPO / PIE ============ -->
+<!-- ============ PIE ============ -->
 <footer class="pie" id="equipo">
   <div class="contenedor">
     <div class="pie__grid">
-      <div>
-        <h2>Equipo del proyecto</h2>
-        <p>Curso Inteligencia de Negocios (sección 35108), Facultad de Ingeniería, Universidad Tecnológica del Perú.<br>Docente: Victor Hugo Yalan Soria.</p>
+      <div class="pie__marca">
+        <a class="marca marca--pie" href="#inicio">
+          <svg class="marca__icono" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="10" fill="#1E9FDC"/><path d="M16 9h8v7h7v8h-7v7h-8v-7H9v-8h7z" fill="#fff"/></svg>
+          <span><b>DataMart Centro Quirúrgico</b><small>Hospital III José Cayetano Heredia · Piura</small></span>
+        </a>
+        <p>Data Mart para la segmentación RFM y el análisis de rotación de los medicamentos del Centro Quirúrgico.</p>
       </div>
+      <nav class="pie__col" aria-label="Secciones">
+        <h3>Secciones</h3>
+        <a href="#problema">Problema</a><a href="#solucion">Solución</a><a href="#modelo">Modelo</a><a href="#etl">ETL</a><a href="#rfm">Calculadora RFM</a><a href="#tablero">Tablero Power BI</a>
+      </nav>
+      <div class="pie__col">
+        <h3>Tecnología</h3>
+        <span>SQL Server · Data Mart</span><span>SSIS · Proceso ETL</span><span>Power BI · Tablero</span><span>Python · Datos sintéticos</span>
+      </div>
+      <div class="pie__col pie__col--proyecto">
+        <h3>Proyecto académico</h3>
+        <span>Universidad Tecnológica del Perú</span><span>Facultad de Ingeniería · Grupo 1</span><span>Docente: Victor Hugo Yalan Soria</span>
+      </div>
+    </div>
+    <div class="pie__equipo">
+      <h3>Equipo</h3>
       <ul class="equipo">
         <li><b>Molina Paucar, Piero Andreé</b><span>U23225071</span></li>
         <li><b>Valenzuela Cisneros, Kreisy</b><span>U22304187</span></li>
@@ -329,9 +407,11 @@
         <li><b>Araujo Cunya, Arturo Zacarias</b><span>U21216834</span></li>
       </ul>
     </div>
-    <p class="pie__legal">Lima, 2026. Proyecto académico con datos sintéticos; no representa información oficial del Hospital III José Cayetano Heredia ni de EsSalud.</p>
+    <p class="pie__legal">Fotografías: Unsplash (Árpád Czapp, National Cancer Institute, Alexander Mass y Sakarie Mustafe Hidig), con licencia Unsplash.<br>Lima, 2026. Proyecto académico con datos sintéticos generados para validar la solución. No representa información oficial del Hospital III José Cayetano Heredia ni de EsSalud.</p>
   </div>
 </footer>
+
+<a class="arriba" id="arriba" href="#inicio" aria-label="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l-7 7 1.4 1.4L11 8.8V20h2V8.8l4.6 4.6L19 12z"/></svg></a>
 
 <script src="js/datos.js"></script>
 <script src="js/app.js"></script>
