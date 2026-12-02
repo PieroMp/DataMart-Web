@@ -7,11 +7,9 @@ const POWERBI_URL = "https://app.powerbi.com/view?r=eyJrIjoiYWQxYWY0YzUtZDIzOS00
 
 // Páginas del informe de Power BI (pageName de cada página)
 const PAGINAS_PBI = [
-  { nombre: "Dashboard A4", id: "068fa2831343986681c6", desc: "todo el resumen en una sola hoja" },
-  { nombre: "Resumen ejecutivo", id: "1ece214500b5ca8309b4", desc: "costo mensual y por especialidad" },
-  { nombre: "Consumo y costos", id: "f5f41bfe90240ac6d610", desc: "medicamentos, categorías y criticidad" },
-  { nombre: "Inventario", id: "c009be81e7664564100e", desc: "stock valorizado, merma y días sin stock" },
-  { nombre: "Segmentación RFM", id: "ad198764bc4650b6070c", desc: "segmento de cada medicamento al último cierre de mes" }
+  { nombre: "Resumen", id: "068fa2831343986681c6", desc: "indicadores, costo mensual, especialidad y Top 10 con filtros de mes, especialidad y criticidad" },
+  { nombre: "Consumo", id: "f5f41bfe90240ac6d610", desc: "costo por medicamento, criticidad y categoría" },
+  { nombre: "RFM", id: "ad198764bc4650b6070c", desc: "indicadores KPI01 a KPI06 y segmento de cada medicamento al último cierre de mes" }
 ];
 
 // Medicamentos por segmento RFM al 30/11/2026
